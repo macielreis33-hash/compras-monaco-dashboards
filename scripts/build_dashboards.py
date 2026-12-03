@@ -206,7 +206,13 @@ def agrupar(linhas, chave, valor):
 
 # ---------------------------------------------------------------- abas
 def aba_compras(arquivos):
-    linhas = [r for _, ls in arquivos for r in ls if (r.get("status") or "").upper() != "CANCELADO"]
+    # o mesmo item (pedido + produto) enviado em mais de um arquivo vale pela versão mais recente
+    unicos = {}
+    for _, ls in arquivos:
+        for i, r in enumerate(ls):
+            chave = (r.get("numero_pedido"), r.get("codigo_produto")) if r.get("numero_pedido") else (id(ls), i)
+            unicos[chave] = r
+    linhas = [r for r in unicos.values() if (r.get("status") or "").upper() != "CANCELADO"]
     if not linhas:
         return None, '<p class="vazio grande">Nenhum CSV de compras recebido ainda.</p>'
     total = sum(num(r.get("valor_total")) for r in linhas)
@@ -223,17 +229,24 @@ def aba_compras(arquivos):
     datas = [d for d in (data(r.get("data_compra")) for r in linhas) if d]
     periodo = f"{dbr(min(datas))} a {dbr(max(datas))}" if datas else "—"
     ult = sorted(linhas, key=lambda r: data(r.get("data_compra")) or date.min, reverse=True)
+    tem_saldo = any(r.get("saldo_pendente") for r in linhas)
+    saldo = sum(num(r.get("saldo_pendente")) for r in linhas)
+    if any(r.get("categoria") for r in linhas):
+        terceiro = barras_h("Compras por categoria", agrupar(linhas, "categoria", "valor_total")[:10], cor="var(--yellow)")
+    else:
+        terceiro = barras_h("Top 10 produtos", agrupar(linhas, "descricao_produto", "valor_total")[:10], cor="var(--yellow)")
     corpo = (
         '<div class="kpis">'
         + kpi("Total comprado", brl(total), periodo)
         + kpi("Pedidos", f"{len(pedidos)}", f"{abertos} itens em aberto")
         + kpi("Fornecedores", f"{len(forn)}", "ativos no período")
         + kpi("Ticket médio por pedido", brl(total / len(pedidos)) if pedidos else "—", "")
-        + kpi("Prazo médio de pagamento", f"{prazo_med:.0f} dias" if prazos else "—", "")
+        + (kpi("Saldo a receber", brl(saldo), f"{saldo/total*100:.0f}% do total ainda não entrou" if total else "")
+           if tem_saldo else kpi("Prazo médio de pagamento", f"{prazo_med:.0f} dias" if prazos else "—", ""))
         + "</div><div class=\"grid\">"
         + barras_mes("Compras por mês", sorted(por_mes.items()))
         + barras_h("Top 10 fornecedores", agrupar(linhas, "fornecedor", "valor_total")[:10])
-        + barras_h("Compras por categoria", agrupar(linhas, "categoria", "valor_total")[:10], cor="var(--yellow)")
+        + terceiro
         + tabela("Últimas compras",
                  ["Data", "Pedido", "Fornecedor", "Produto", "Qtd", "Valor total", "Entrega", "Status"],
                  [[dbr(data(r.get("data_compra"))), esc(r.get("numero_pedido")), esc(r.get("fornecedor")),

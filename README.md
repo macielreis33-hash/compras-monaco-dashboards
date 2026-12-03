@@ -24,13 +24,15 @@ compras-monaco-dashboards/
    - `01_LOJA BOMBOM/MARIA…` e `ALANA…` → `loja-bombom/dados/`
    - `02_ARMAZEM MONACO/LUZY…` → `armazem-monaco/dados/`
    - `03_AREA COMUM/JULIANA…` e `DANIELLE…` → as duas pastas `dados/` (cada dashboard filtra pela coluna `negocio`)
-3. Roda `python scripts/build_dashboards.py`, confere `validacao.md` e faz o commit.
+3. Se a compradora mandou o relatório do ERP **"Acompanhamento de Compras por Fornecedor" (.xlsx)** em vez do CSV, converte com
+   `python scripts/converter_erp_compras.py RELATORIO.xlsx MARIA` (gera `MARIA_COMPRAS_AAAA-MM.csv` e confere o total com o "Total Geral" do ERP).
+4. Roda `python scripts/build_dashboards.py`, confere `validacao.md` e faz o commit.
 
 ## Regras dos dados
 
 | Relatório | Quem | Como entra no dashboard |
 |---|---|---|
-| COMPRAS | Maria, Alana, Luzy | Soma de todos os meses. Linhas `CANCELADO` ficam fora. |
+| COMPRAS | Maria, Alana, Luzy | Soma de todos os arquivos; o mesmo pedido + produto vale pela versão mais recente. Linhas `CANCELADO` ficam fora. Colunas extras do ERP (`valor_recebido`, `saldo_pendente`) alimentam o KPI "Saldo a receber". |
 | PROMOCIONAL | Juliana | Cada campanha (campanha + loja) vale pela versão mais recente. Filtra `negocio` = do dashboard ou `AMBOS`. |
 | CONTRATOS | Danielle | Vale a foto do arquivo mais recente (a lista completa de contratos). Filtra `negocio` como acima. |
 
