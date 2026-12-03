@@ -1,0 +1,2 @@
+﻿data_compra;numero_pedido;fornecedor;cnpj_fornecedor;categoria;codigo_produto;descricao_produto;unidade;quantidade;valor_unitario;valor_total;prazo_pagamento_dias;data_entrega_prevista;status;observacoes
+02/12/2026;PC-0001;Fornecedor Exemplo Ltda;00.000.000/0001-00;Chocolates;7891000000000;Bombom sortido 1kg;CX;10;85,90;859,00;28;09/12/2026;PEDIDO;linha de exemplo, apagar

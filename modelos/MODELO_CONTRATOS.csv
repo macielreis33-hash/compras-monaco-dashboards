@@ -1,0 +1,2 @@
+﻿negocio;numero_contrato;fornecedor;cnpj_fornecedor;objeto;tipo;data_inicio;data_fim;valor_mensal;valor_total;indice_reajuste;renovacao_automatica;status;responsavel;observacoes
+ARMAZEM_MONACO;CT-2026-001;Fornecedor Exemplo Ltda;00.000.000/0001-00;Fornecimento de embalagens;FORNECIMENTO;01/01/2026;31/12/2026;2500,00;30000,00;IPCA;SIM;VIGENTE;Danielle;linha de exemplo, apagar

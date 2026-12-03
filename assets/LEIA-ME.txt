@@ -1,0 +1,4 @@
+Coloque aqui as logos BRANCAS do Drive (Idv Mônaco):
+  bomboniere.png  (Loja Bombom)
+  armazem.png     (Armazém Monaco)
+O script embute a logo no dashboard. Sem o arquivo, aparece o nome do negócio em texto.

@@ -1,0 +1,2 @@
+﻿negocio;loja;campanha;tipo_acao;fornecedor_parceiro;produto_categoria;data_inicio;data_fim;investimento;verba_fornecedor;meta_vendas;vendas_realizadas;status;observacoes
+LOJA_BOMBOM;Praça;Natal Doce;Encarte;Fornecedor Exemplo Ltda;Chocolates;01/12/2026;24/12/2026;1500,00;800,00;20000,00;0,00;EM_ANDAMENTO;linha de exemplo, apagar

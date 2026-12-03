@@ -1,0 +1,65 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard Compras Loja Bombom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#D64545;--yellow:#FDB347;--ink:#3B2A24;--muted:#7A6A62;--bg:#FFF8EF;--card:#FFFFFF;
+--rose:#F8DEDA;--peach:#FFEBCB;--line:#F1D9D4;--ok:#3E8E5E}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"Nunito Sans","Segoe UI",Calibri,Arial,sans-serif;font-size:14px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 32px}
+h1,h2,h3,.kpi-v,.tab,.eyebrow{font-family:Nunito,"Segoe UI",Arial,sans-serif}
+header.hero{background:var(--red);color:#fff;border-radius:14px;padding:18px 22px 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{height:48px;display:block}.wordmark{font-family:Nunito,"Segoe UI";font-weight:800;font-size:22px;letter-spacing:.5px}
+.selo{background:var(--yellow);color:var(--ink);font-weight:800;border-radius:999px;padding:6px 14px;font-size:13px;white-space:nowrap}
+.eyebrow{color:var(--yellow);font-weight:800;letter-spacing:2px;font-size:12px;margin-top:14px}
+h1{margin:4px 0 4px;font-weight:800;font-size:28px}.lead{margin:0;opacity:.95}.lead b{color:var(--yellow)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.tab{border:2px solid var(--red);background:#fff;color:var(--red);font-weight:800;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:14px}
+.tab small{display:block;font-weight:600;font-size:11px;color:var(--muted)}
+.tab[aria-selected=true]{background:var(--red);color:#fff}.tab[aria-selected=true] small{color:#fff}
+.painel{display:none}.painel.on{display:block}
+.painel h2{color:var(--red);font-weight:800;margin:16px 0 4px}.fonte{color:var(--muted);font-size:12px;margin:0 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:12px}
+.kpi{background:var(--card);border-radius:12px;border-top:4px solid var(--red);padding:12px 14px}
+.kpi-l{color:var(--muted);font-size:12px;font-weight:600}.kpi-v{font-size:22px;font-weight:800;margin:4px 0;font-variant-numeric:tabular-nums}
+.kpi-n{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:var(--card);border-radius:12px;padding:14px 16px;min-width:0}
+.card.wide{grid-column:1/-1}.card h3{color:var(--red);font-weight:800;margin:0 0 10px;font-size:16px}
+.hb{display:grid;grid-template-columns:minmax(80px,38%) 1fr auto;gap:8px;align-items:center;margin:6px 0}
+.hb-l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hb-t{background:var(--bg);border-radius:6px;height:14px}
+.hb-b{height:14px;border-radius:6px}.hb-v{font-variant-numeric:tabular-nums;font-weight:600;font-size:12px}
+.vbars{display:flex;gap:8px;align-items:flex-end;overflow-x:auto;padding-bottom:4px}
+.vb{flex:1 0 46px;text-align:center}.vb-t{height:140px;display:flex;align-items:flex-end;background:var(--bg);border-radius:6px}
+.vb-b{width:100%;background:var(--red);border-radius:6px 6px 0 0}.vb-v{font-size:11px;font-weight:700;margin-bottom:4px;white-space:nowrap}
+.vb-l{font-size:12px;color:var(--muted);margin-top:4px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;color:var(--muted);font-weight:700;border-bottom:2px solid var(--line);padding:6px 8px;white-space:nowrap}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}tbody tr:nth-child(even){background:#FFFBF7}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st{border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700;white-space:nowrap}
+.st.ok{background:#E3F1E8;color:var(--ok)}.st.at{background:var(--peach);color:#8A5A00}.st.ko{background:var(--rose);color:#A12F2F}
+.st.neu{background:#F1ECE8;color:var(--muted)}
+.vazio{color:var(--muted)}.vazio.grande{background:#fff;border-radius:12px;padding:28px;text-align:center}
+.nota{color:var(--muted);font-size:12px}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);
+margin-top:24px;padding-top:10px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}h1{font-size:22px}}
+</style></head><body><div class="wrap">
+<header class="hero"><div class="top"><span class="wordmark">LOJA BOMBOM</span>
+<span class="selo">Dashboard · 03/12/2026</span></div>
+<div class="eyebrow">GRUPO MONACO · LOJA BOMBONIERE · COMPRAS</div>
+<h1>Dashboard da Equipe · Loja Bombom</h1><p class="lead">Dashboard da equipe de Compras, atualizado a partir dos relatórios enviados ao Drive.</p></header>
+<nav class="tabs" role="tablist"><button class="tab" role="tab" data-alvo="maria" aria-selected="true">Maria<small>Loja Bombom Praça</small></button><button class="tab" role="tab" data-alvo="alana" aria-selected="false">Alana<small>Loja Bombom Fora da Praça</small></button><button class="tab" role="tab" data-alvo="juliana" aria-selected="false">Juliana<small>Marketing</small></button><button class="tab" role="tab" data-alvo="danielle" aria-selected="false">Danielle<small>Contratos</small></button></nav>
+<div class="painel on" id="maria" role="tabpanel"><h2>Maria · Relatório de Compras</h2><p class="fonte">Aguardando arquivo MARIA_COMPRAS_AAAA-MM.csv na pasta do Drive.</p><p class="vazio grande">Nenhum CSV recebido ainda.</p></div><div class="painel" id="alana" role="tabpanel"><h2>Alana · Relatório de Compras</h2><p class="fonte">Aguardando arquivo ALANA_COMPRAS_AAAA-MM.csv na pasta do Drive.</p><p class="vazio grande">Nenhum CSV recebido ainda.</p></div><div class="painel" id="juliana" role="tabpanel"><h2>Juliana · Relatório Promocional</h2><p class="fonte">Aguardando arquivo JULIANA_PROMOCIONAL_AAAA-MM.csv na pasta do Drive.</p><p class="vazio grande">Nenhum CSV recebido ainda.</p></div><div class="painel" id="danielle" role="tabpanel"><h2>Danielle · Relatório de Contratos</h2><p class="fonte">Aguardando arquivo DANIELLE_CONTRATOS_AAAA-MM.csv na pasta do Drive.</p><p class="vazio grande">Nenhum CSV recebido ainda.</p></div>
+<footer><span>Grupo Monaco · Loja Bombom · Compras · Head do projeto Maciel</span>
+<span>Dashboard · atualizado em 03/12/2026 · fonte: CSV da equipe no Google Drive</span></footer>
+</div><script>
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));
+document.querySelectorAll('.painel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.alvo));
+try{history.replaceState(null,'','#'+b.dataset.alvo)}catch(e){}}));
+const h=location.hash.slice(1);const t=h&&document.querySelector('.tab[data-alvo="'+h+'"]');if(t)t.click();
+</script></body></html>
